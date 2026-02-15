@@ -1,0 +1,5 @@
+# Shell scripts must keep LF endings (they run on Android/Linux)
+*.sh text eol=lf
+
+# Gradle wrapper must keep LF
+gradlew text eol=lf
