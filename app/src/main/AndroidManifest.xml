@@ -23,12 +23,7 @@
             android:label="Fix projector"
             android:theme="@style/Theme.Transparent"
             android:excludeFromRecents="true"
-            android:noHistory="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            android:noHistory="true" />
         <receiver
             android:name=".FixProjectorReceiver"
             android:exported="true">
