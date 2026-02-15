@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1A1A1A">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Test Pattern -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Test Pattern" android:textColor="#FFFFFF" android:textSize="16sp"
+            android:textStyle="bold" android:layout_marginTop="8dp" />
+        <Spinner android:id="@+id/spinPattern"
+            android:layout_width="match_parent" android:layout_height="48dp"
+            android:layout_marginTop="4dp" android:background="@drawable/bg_input"
+            android:paddingStart="12dp" android:paddingEnd="12dp" />
+
+        <Button android:id="@+id/btnDrawPattern"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Draw Test Pattern" android:layout_marginTop="12dp" />
+
+        <!-- OSD -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="OSD Overlay" android:textColor="#FFFFFF" android:textSize="16sp"
+            android:textStyle="bold" android:layout_marginTop="24dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="8dp">
+            <Button android:id="@+id/btnOsdOn"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="Enable OSD"
+                android:layout_marginEnd="4dp" />
+            <Button android:id="@+id/btnOsdOff"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="Disable OSD"
+                android:layout_marginStart="4dp" />
+        </LinearLayout>
+
+        <!-- Output Video -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Output Video" android:textColor="#FFFFFF" android:textSize="16sp"
+            android:textStyle="bold" android:layout_marginTop="24dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="8dp">
+            <Button android:id="@+id/btnVideoOn"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="Enable"
+                android:layout_marginEnd="4dp" />
+            <Button android:id="@+id/btnVideoOff"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="Disable"
+                android:layout_marginStart="4dp" />
+        </LinearLayout>
+
+        <!-- Clear / Render -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Render Control" android:textColor="#FFFFFF" android:textSize="16sp"
+            android:textStyle="bold" android:layout_marginTop="24dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="8dp">
+            <Button android:id="@+id/btnClear"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="Clear"
+                android:layout_marginEnd="4dp" />
+            <Button android:id="@+id/btnRender"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="Render"
+                android:layout_marginStart="4dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

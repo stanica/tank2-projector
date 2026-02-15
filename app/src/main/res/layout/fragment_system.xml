@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1A1A1A">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- System Status -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="System Status" android:textColor="#FFFFFF" android:textSize="16sp"
+            android:textStyle="bold" android:layout_marginTop="8dp" />
+
+        <Button android:id="@+id/btnReadStatus"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Read Status" android:layout_marginTop="8dp" />
+
+        <TextView android:id="@+id/txtStatus"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Temperature: --\nStatus: --\nState: --"
+            android:textColor="#CCCCCC" android:textSize="14sp"
+            android:fontFamily="monospace" android:layout_marginTop="8dp"
+            android:padding="12dp" android:background="@drawable/bg_output" />
+
+        <!-- System Info -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="System Info" android:textColor="#FFFFFF" android:textSize="16sp"
+            android:textStyle="bold" android:layout_marginTop="24dp" />
+
+        <Button android:id="@+id/btnReadInfo"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Read Info" android:layout_marginTop="8dp" />
+
+        <TextView android:id="@+id/txtInfo"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Serial: --\nFW Version: --\nFPGA Version: --"
+            android:textColor="#CCCCCC" android:textSize="14sp"
+            android:fontFamily="monospace" android:layout_marginTop="8dp"
+            android:padding="12dp" android:background="@drawable/bg_output" />
+
+        <!-- Raw Command -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Raw Command (hex)" android:textColor="#FFFFFF" android:textSize="16sp"
+            android:textStyle="bold" android:layout_marginTop="24dp" />
+
+        <EditText android:id="@+id/editRawCmd"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="e.g. C0 00 02 10 04 1D 1D 01 3A 75"
+            android:textColor="#FFFFFF" android:textColorHint="#666666"
+            android:fontFamily="monospace" android:background="@drawable/bg_input"
+            android:padding="12dp" android:layout_marginTop="8dp"
+            android:inputType="text" android:textSize="13sp" />
+
+        <Button android:id="@+id/btnSendRaw"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Send Raw" android:layout_marginTop="8dp" />
+
+        <TextView android:id="@+id/txtRawResponse"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Response: --"
+            android:textColor="#CCCCCC" android:textSize="12sp"
+            android:fontFamily="monospace" android:layout_marginTop="8dp"
+            android:padding="12dp" android:background="@drawable/bg_output" />
+
+        <!-- Auto Brightness -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_input"
+            android:padding="14dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="Auto Brightness"
+                android:textColor="#FFFFFF" android:textSize="15sp" />
+            <Switch android:id="@+id/switchAutoBrightness"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <!-- Gamma Boost -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Gamma Boost" android:textColor="#FFFFFF" android:textSize="16sp"
+            android:textStyle="bold" android:layout_marginTop="24dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginTop="4dp">
+            <SeekBar android:id="@+id/seekGammaBoost"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:max="30" android:progress="10" />
+            <TextView android:id="@+id/txtGammaBoost"
+                android:layout_width="48dp" android:layout_height="wrap_content"
+                android:text="1.0" android:textColor="#BBBBBB" android:textSize="14sp"
+                android:gravity="end" />
+        </LinearLayout>
+
+        <!-- Splash Timeout -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Splash Timeout (ms)" android:textColor="#FFFFFF" android:textSize="16sp"
+            android:textStyle="bold" android:layout_marginTop="24dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginTop="8dp">
+            <EditText android:id="@+id/editSplashTimeout"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:hint="e.g. 5000"
+                android:textColor="#FFFFFF" android:textColorHint="#666666"
+                android:background="@drawable/bg_input" android:padding="12dp"
+                android:inputType="number" android:textSize="14sp" />
+            <Button android:id="@+id/btnSetSplashTimeout"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Set" android:layout_marginStart="8dp" />
+        </LinearLayout>
+        <TextView android:id="@+id/txtSplashTimeout"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Current: --" android:textColor="#999999" android:textSize="12sp"
+            android:layout_marginTop="4dp" />
+
+        <!-- Color Alignment -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Color Alignment" android:textColor="#FFFFFF" android:textSize="16sp"
+            android:textStyle="bold" android:layout_marginTop="24dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginTop="8dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Color:" android:textColor="#BBBBBB" android:textSize="14sp"
+                android:layout_marginEnd="8dp" />
+            <Spinner android:id="@+id/spinAlignColor"
+                android:layout_width="0dp" android:layout_height="44dp"
+                android:layout_weight="1" android:background="@drawable/bg_input"
+                android:paddingStart="12dp" android:paddingEnd="12dp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Dir:" android:textColor="#BBBBBB" android:textSize="14sp"
+                android:layout_marginStart="12dp" android:layout_marginEnd="8dp" />
+            <Spinner android:id="@+id/spinAlignDirection"
+                android:layout_width="0dp" android:layout_height="44dp"
+                android:layout_weight="1" android:background="@drawable/bg_input"
+                android:paddingStart="12dp" android:paddingEnd="12dp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginTop="8dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Offset:" android:textColor="#BBBBBB" android:textSize="14sp"
+                android:layout_marginEnd="8dp" />
+            <SeekBar android:id="@+id/seekAlignOffset"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:max="64" android:progress="32" />
+            <TextView android:id="@+id/txtAlignOffset"
+                android:layout_width="42dp" android:layout_height="wrap_content"
+                android:text="0" android:textColor="#BBBBBB" android:textSize="14sp"
+                android:gravity="end" />
+        </LinearLayout>
+
+        <Button android:id="@+id/btnApplyAlignment"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Apply Alignment" android:layout_marginTop="8dp" />
+
+        <!-- Factory Restore -->
+        <Button android:id="@+id/btnFactoryRestore"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Factory Restore" android:backgroundTint="#CC3333"
+            android:textColor="#FFFFFF" android:layout_marginTop="32dp" />
+
+        <!-- Log -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Command Log" android:textColor="#FFFFFF" android:textSize="16sp"
+            android:textStyle="bold" android:layout_marginTop="24dp" />
+
+        <TextView android:id="@+id/txtLog"
+            android:layout_width="match_parent" android:layout_height="200dp"
+            android:text="" android:textColor="#88CC88" android:textSize="11sp"
+            android:fontFamily="monospace" android:layout_marginTop="8dp"
+            android:padding="12dp" android:background="@drawable/bg_output"
+            android:scrollbars="vertical" android:gravity="bottom" />
+
+    </LinearLayout>
+</ScrollView>

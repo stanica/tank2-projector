@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Projector Control</string>
+    <string name="tab_display">Display</string>
+    <string name="tab_geometry">Geometry</string>
+    <string name="tab_patterns">Patterns</string>
+    <string name="tab_system">System</string>
+</resources>
