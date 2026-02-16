@@ -23,7 +23,7 @@ class ProjectorTileService : TileService() {
             if (isCustomActive) {
                 tile.state = Tile.STATE_ACTIVE
                 tile.label = "Fix projector"
-                tile.subtitle = "Standard + G2.0"
+                tile.subtitle = FixPreset.load(this).summaryLabel()
             } else {
                 tile.state = Tile.STATE_INACTIVE
                 tile.label = "Fix projector"
@@ -42,13 +42,12 @@ class ProjectorTileService : TileService() {
         tile.updateTile()
 
         executor.execute {
-            // Check if projector is on
             val projectorOn = Settings.Global.getInt(contentResolver, "projector_mode", 0) != 0
             if (!projectorOn) {
                 updateTile(if (isCustomActive) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE, "Projector is off")
                 Thread.sleep(2000)
                 updateTile(if (isCustomActive) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE,
-                    if (isCustomActive) "Standard + G2.0" else "Tap to apply")
+                    if (isCustomActive) FixPreset.load(this).summaryLabel() else "Tap to apply")
                 return@execute
             }
 
@@ -61,24 +60,15 @@ class ProjectorTileService : TileService() {
                     return@execute
                 }
 
+                val preset = if (applying) FixPreset.load(this) else FixPreset.REVERT
+                applyPreset(serial, preset)
+
                 if (applying) {
-                    // Apply: Standard color mode + Gamma G=2.0
-                    serial.sendCommand(PpcpPacket.command(PpcpCommands.SET_COLOR_MODE)
-                        .addUint8(0).addUint8(PpcpCommands.ColorMode.STANDARD).build())
-                    Thread.sleep(200)
-                    serial.sendCommand(PpcpPacket.command(PpcpCommands.SET_GAMMA)
-                        .addUint8(0).addUint8(PpcpCommands.Color.GREEN).addFloat32(2.0f).build())
-                    Log.i(TAG, "Applied: Standard + Gamma G=2.0")
+                    Log.i(TAG, "Applied: ${preset.summaryLabel()}")
                     isCustomActive = true
-                    updateTile(Tile.STATE_ACTIVE, "Standard + G2.0")
+                    updateTile(Tile.STATE_ACTIVE, preset.summaryLabel())
                 } else {
-                    // Revert: Brilliant color mode + Gamma G=1.8 (factory default)
-                    serial.sendCommand(PpcpPacket.command(PpcpCommands.SET_COLOR_MODE)
-                        .addUint8(0).addUint8(PpcpCommands.ColorMode.BRILLIANT).build())
-                    Thread.sleep(200)
-                    serial.sendCommand(PpcpPacket.command(PpcpCommands.SET_GAMMA)
-                        .addUint8(0).addUint8(PpcpCommands.Color.GREEN).addFloat32(1.8f).build())
-                    Log.i(TAG, "Reverted: Brilliant + Gamma G=1.8")
+                    Log.i(TAG, "Reverted: ${preset.summaryLabel()}")
                     isCustomActive = false
                     updateTile(Tile.STATE_INACTIVE, "Tap to apply")
                 }
@@ -91,6 +81,20 @@ class ProjectorTileService : TileService() {
                 serial.close()
             }
         }
+    }
+
+    private fun applyPreset(serial: SerialConnection, preset: FixPreset) {
+        serial.sendCommand(PpcpPacket.command(PpcpCommands.SET_COLOR_MODE)
+            .addUint8(0).addUint8(preset.colorMode).build())
+        Thread.sleep(200)
+        serial.sendCommand(PpcpPacket.command(PpcpCommands.SET_GAMMA)
+            .addUint8(0).addUint8(PpcpCommands.Color.RED).addFloat32(preset.gammaR).build())
+        Thread.sleep(200)
+        serial.sendCommand(PpcpPacket.command(PpcpCommands.SET_GAMMA)
+            .addUint8(0).addUint8(PpcpCommands.Color.GREEN).addFloat32(preset.gammaG).build())
+        Thread.sleep(200)
+        serial.sendCommand(PpcpPacket.command(PpcpCommands.SET_GAMMA)
+            .addUint8(0).addUint8(PpcpCommands.Color.BLUE).addFloat32(preset.gammaB).build())
     }
 
     private fun updateTile(state: Int, subtitle: String) {

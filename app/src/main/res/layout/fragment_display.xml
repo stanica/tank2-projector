@@ -79,6 +79,16 @@
             android:layout_marginTop="4dp" android:background="@drawable/bg_input"
             android:paddingStart="12dp" android:paddingEnd="12dp" />
 
+        <!-- Save as Fix Preset -->
+        <Button android:id="@+id/btnSavePreset"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Save as Fix Preset" android:layout_marginTop="24dp" />
+        <TextView android:id="@+id/txtPresetStatus"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Current preset: Standard + G2.0"
+            android:textColor="#999999" android:textSize="12sp"
+            android:layout_marginTop="4dp" />
+
         <!-- Phase -->
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:text="Scan Phase" android:textColor="#FFFFFF" android:textSize="16sp"

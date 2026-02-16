@@ -37,22 +37,15 @@ class FixProjectorReceiver : BroadcastReceiver() {
                     return@Thread
                 }
 
+                val preset = if (applying) FixPreset.load(context) else FixPreset.REVERT
+                applyPreset(serial, preset)
+
                 if (applying) {
-                    serial.sendCommand(PpcpPacket.command(PpcpCommands.SET_COLOR_MODE)
-                        .addUint8(0).addUint8(PpcpCommands.ColorMode.STANDARD).build())
-                    Thread.sleep(200)
-                    serial.sendCommand(PpcpPacket.command(PpcpCommands.SET_GAMMA)
-                        .addUint8(0).addUint8(PpcpCommands.Color.GREEN).addFloat32(2.0f).build())
-                    Log.i(TAG, "Applied: Standard + Gamma G=2.0")
+                    Log.i(TAG, "Applied: ${preset.summaryLabel()}")
                     ProjectorTileService.isCustomActive = true
                     toast(context, "Projector fixed!")
                 } else {
-                    serial.sendCommand(PpcpPacket.command(PpcpCommands.SET_COLOR_MODE)
-                        .addUint8(0).addUint8(PpcpCommands.ColorMode.BRILLIANT).build())
-                    Thread.sleep(200)
-                    serial.sendCommand(PpcpPacket.command(PpcpCommands.SET_GAMMA)
-                        .addUint8(0).addUint8(PpcpCommands.Color.GREEN).addFloat32(1.8f).build())
-                    Log.i(TAG, "Reverted: Brilliant + Gamma G=1.8")
+                    Log.i(TAG, "Reverted: ${preset.summaryLabel()}")
                     ProjectorTileService.isCustomActive = false
                     toast(context, "Projector reverted")
                 }
@@ -64,6 +57,20 @@ class FixProjectorReceiver : BroadcastReceiver() {
                 pending.finish()
             }
         }.start()
+    }
+
+    private fun applyPreset(serial: SerialConnection, preset: FixPreset) {
+        serial.sendCommand(PpcpPacket.command(PpcpCommands.SET_COLOR_MODE)
+            .addUint8(0).addUint8(preset.colorMode).build())
+        Thread.sleep(200)
+        serial.sendCommand(PpcpPacket.command(PpcpCommands.SET_GAMMA)
+            .addUint8(0).addUint8(PpcpCommands.Color.RED).addFloat32(preset.gammaR).build())
+        Thread.sleep(200)
+        serial.sendCommand(PpcpPacket.command(PpcpCommands.SET_GAMMA)
+            .addUint8(0).addUint8(PpcpCommands.Color.GREEN).addFloat32(preset.gammaG).build())
+        Thread.sleep(200)
+        serial.sendCommand(PpcpPacket.command(PpcpCommands.SET_GAMMA)
+            .addUint8(0).addUint8(PpcpCommands.Color.BLUE).addFloat32(preset.gammaB).build())
     }
 
     private fun toast(context: Context, msg: String) {

@@ -15,9 +15,14 @@ import com.tank2.projector.protocol.PpcpResponse
 import com.tank2.projector.protocol.SystemInfo
 import com.tank2.projector.protocol.SystemStatus
 
-class SystemFragment : Fragment() {
+class SystemFragment : Fragment(), MainActivity.ConnectionListener {
 
+    private var lastSetAutoBrightness = false
     private lateinit var txtLog: TextView
+    private lateinit var switchAutoBrightness: Switch
+    private lateinit var seekGammaBoost: SeekBar
+    private lateinit var txtGammaBoost: TextView
+    private lateinit var txtSplashTimeout: TextView
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         return inflater.inflate(R.layout.fragment_system, container, false)
@@ -110,8 +115,10 @@ class SystemFragment : Fragment() {
         }
 
         // --- Auto Brightness ---
-        val switchAutoBrightness = view.findViewById<Switch>(R.id.switchAutoBrightness)
+        switchAutoBrightness = view.findViewById(R.id.switchAutoBrightness)
         switchAutoBrightness.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked == lastSetAutoBrightness) return@setOnCheckedChangeListener
+            lastSetAutoBrightness = isChecked
             if (!main.isBridgeConnected) {
                 Toast.makeText(context, "Auto brightness requires bridge connection", Toast.LENGTH_SHORT).show()
                 return@setOnCheckedChangeListener
@@ -127,8 +134,8 @@ class SystemFragment : Fragment() {
         }
 
         // --- Gamma Boost ---
-        val seekGammaBoost = view.findViewById<SeekBar>(R.id.seekGammaBoost)
-        val txtGammaBoost = view.findViewById<TextView>(R.id.txtGammaBoost)
+        seekGammaBoost = view.findViewById(R.id.seekGammaBoost)
+        txtGammaBoost = view.findViewById(R.id.txtGammaBoost)
         seekGammaBoost.max = 30
         seekGammaBoost.progress = 10
         txtGammaBoost.text = "1.0"
@@ -156,7 +163,7 @@ class SystemFragment : Fragment() {
 
         // --- Splash Timeout ---
         val editSplashTimeout = view.findViewById<EditText>(R.id.editSplashTimeout)
-        val txtSplashTimeout = view.findViewById<TextView>(R.id.txtSplashTimeout)
+        txtSplashTimeout = view.findViewById(R.id.txtSplashTimeout)
 
         view.findViewById<Button>(R.id.btnSetSplashTimeout).setOnClickListener {
             if (!main.isBridgeConnected) {
@@ -239,6 +246,52 @@ class SystemFragment : Fragment() {
                 }
                 .setNegativeButton("Cancel", null)
                 .show()
+        }
+
+        main.addConnectionListener(this)
+        if (main.isBridgeConnected) loadCurrentValues()
+    }
+
+    override fun onDestroyView() {
+        (activity as? MainActivity)?.removeConnectionListener(this)
+        super.onDestroyView()
+    }
+
+    override fun onConnectionChanged(connected: Boolean) {
+        if (connected) loadCurrentValues()
+    }
+
+    private fun loadCurrentValues() {
+        val main = activity as? MainActivity ?: return
+        if (!main.isBridgeConnected) return
+
+        // GET_GAMMA_BOOST
+        main.sendCommandWithRetry(
+            PpcpPacket.command(PpcpCommands.GET_GAMMA_BOOST).addUint8(0).build(),
+            "Get gamma boost", 2
+        ) { response ->
+            if (response != null && response.isValid) {
+                val value = response.getFloat32(0)
+                if (value in 0f..3f) {
+                    activity?.runOnUiThread {
+                        seekGammaBoost.progress = (value * 10).toInt().coerceIn(0, 30)
+                        txtGammaBoost.text = "%.1f".format(value)
+                    }
+                }
+            }
+        }
+
+        // GET_SPLASH_TIMEOUT
+        main.sendCommandWithRetry(
+            PpcpPacket.command(PpcpCommands.GET_SPLASH_TIMEOUT).addUint8(0).build(),
+            "Get splash timeout", 2
+        ) { response ->
+            if (response != null && response.isValid) {
+                val ms = response.getInt32(4)
+                activity?.runOnUiThread {
+                    txtSplashTimeout.text = "Current: ${ms}ms"
+                }
+            }
         }
     }
 
