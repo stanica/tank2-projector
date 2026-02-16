@@ -4,7 +4,7 @@ Android app for controlling the hidden DLP projector in the Unihertz Tank 2 via 
 
 ## What this does
 
-The Tank 2 has a TI DLP projector connected via `/dev/ttyS2` at 57600 baud. The stock firmware exposes only basic brightness and keystone controls. This app unlocks the full feature set by communicating directly with the projector's PPCP protocol over serial.
+The Tank 2 has a TI DLP projector connected via `/dev/ttyS2` at 57600 baud. The stock firmware exposes only basic brightness and keystone controls. This app unlocks the full feature set by communicating directly with the projector's PPCP protocol over serial. Controls automatically read current values from the projector when the serial bridge connects.
 
 ## Requirements
 
@@ -22,6 +22,7 @@ The Tank 2 has a TI DLP projector connected via `/dev/ttyS2` at 57600 baud. The 
 - **Gamma R/G/B** (0.0-3.0) — individual color channel gamma curves
 - **Color Mode** — Brilliant, Standard, Inverted
 - **Scan Phase** (-50 to +50) — pixel clock timing adjustment
+- **Save as Fix Preset** — saves current color mode + gamma R/G/B as the Quick Fix preset
 
 ### Geometry Tab
 - **Keystone** (-100 to +100) — works without serial via Settings.Global
@@ -30,10 +31,7 @@ The Tank 2 has a TI DLP projector connected via `/dev/ttyS2` at 57600 baud. The 
 - **Viewport Distortion** — per-corner adjustment (TL, TR, BL, BR)
 
 ### Patterns Tab
-- **Test Patterns** — Checkerboard, Grid, Crosshair, White, Black, Nine Point
-- **OSD Overlay** — Enable/Disable
-- **Output Video** — Enable/Disable
-- **Render Control** — Clear/Render
+- **Test Patterns** — Checkerboard, Grid, Crosshair, White, Black, Nine Point (rendered locally, tap to dismiss)
 
 ### System Tab
 - **System Status** — temperature, status flags, state
@@ -47,8 +45,9 @@ The Tank 2 has a TI DLP projector connected via `/dev/ttyS2` at 57600 baud. The 
 - **Command Log** — live TX/RX log of all serial communication
 
 ### Quick Fix
-- **QS Tile** ("Fix projector") — one-tap toggle that sets Standard color mode + Gamma Green 2.0 to fix the pink tint issue
-- **PTT Button** — same fix triggered by the hardware PTT key (configure in Unihertz settings)
+- **QS Tile** ("Fix projector") — one-tap toggle that applies your saved preset (default: Standard + Gamma Green 2.0). Revert always returns to Brilliant + Gamma 1.8.
+- **PTT Button** — same fix triggered by the hardware PTT key (set Projector Control as the PTT app in Unihertz settings)
+- **Save Preset** — save current color mode and gamma R/G/B from the Display tab as the fix preset
 
 ## Architecture
 
