@@ -64,7 +64,8 @@
             android:text="Response: --"
             android:textColor="#CCCCCC" android:textSize="12sp"
             android:fontFamily="monospace" android:layout_marginTop="8dp"
-            android:padding="12dp" android:background="@drawable/bg_output" />
+            android:padding="12dp" android:background="@drawable/bg_output"
+            android:textIsSelectable="true" />
 
         <!-- Auto Brightness -->
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -178,7 +179,8 @@
             android:text="" android:textColor="#88CC88" android:textSize="11sp"
             android:fontFamily="monospace" android:layout_marginTop="8dp"
             android:padding="12dp" android:background="@drawable/bg_output"
-            android:scrollbars="vertical" android:gravity="bottom" />
+            android:scrollbars="vertical" android:gravity="bottom"
+            android:textIsSelectable="true" />
 
     </LinearLayout>
 </ScrollView>

@@ -18,6 +18,11 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".TestPatternActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme"
+            android:excludeFromRecents="true" />
+        <activity
             android:name=".FixProjectorActivity"
             android:exported="true"
             android:label="Fix projector"

@@ -41,7 +41,7 @@ class MainActivity : AppCompatActivity() {
     fun addConnectionListener(listener: ConnectionListener) { connectionListeners.add(listener) }
     fun removeConnectionListener(listener: ConnectionListener) { connectionListeners.remove(listener) }
 
-    private val tabTitles = arrayOf("Display", "Geometry", "Patterns", "System")
+    private val tabTitles = arrayOf("Display", "Geom", "Pattern", "System")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)

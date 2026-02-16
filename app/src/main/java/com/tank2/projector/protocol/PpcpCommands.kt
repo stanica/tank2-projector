@@ -107,7 +107,7 @@ object PpcpCommands {
         const val NINE_POINT = 8
         val entries = listOf(
             "Checkerboard" to CHECKERBOARD,
-            "Grid 16x12" to GRID_16X12,
+            "Grid 16x9" to GRID_16X12,
             "Crosshair" to CROSSHAIR,
             "All On (White)" to ALL_ON,
             "All Off (Black)" to ALL_OFF,
